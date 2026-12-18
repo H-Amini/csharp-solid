@@ -1,60 +1,59 @@
-# SOLID in C#
+[راهنمای فارسی](README.fa.md)
 
-[راهنمای فارسی](README.fa.md) · [Tests](Tests.cs)
+# The five SOLID principles
 
-Five small changes to backend code. Each example isolates one reason a service might be hard to change. Start with the requirement, read the tests, then try the suggested change.
+SOLID offers five ways to reason about changing software. To find a useful principle, identify what changed and why another part of the system had to change with it.
 
-Each sample is a standalone .NET 10 file-based app. Run these commands in the repository root with the .NET 10 SDK. Only the test suite requires NuGet packages.
+## Principles
 
-```sh
-dotnet run -p:PublishAot=false --file SingleResponsibility.cs
-dotnet test Examples.Tests.csproj
-```
+[Single Responsibility](#topic-singleresponsibility) · [Open/Closed](#topic-openclosed) · [Liskov Substitution](#topic-liskovsubstitution) · [Interface Segregation](#topic-interfacesegregation) · [Dependency Inversion](#topic-dependencyinversion)
 
-### A refactoring checklist
+<a name="topic-singleresponsibility"></a>
 
-| Symptom | First experiment |
-| --- | --- |
-| A wording change breaks a pricing test | Separate calculation and rendering (SRP) |
-| Every new rule edits the same loop | Add a rule through composition (OCP) |
-| An implementation throws for a valid input | Write one contract test for both implementations (LSP) |
-| A read-only client must implement writes | Split the interface by caller (ISP) |
-| A policy test needs a live queue | Introduce an output port owned by the policy (DIP) |
+### Single Responsibility Principle (SRP)
 
-## Examples
+A module should have one primary reason to change. Duties that respond to the same policy and stakeholder usually belong together, even when they involve several operations.
 
-[Single responsibility (SRP)](#singleresponsibility) · [Open/closed (OCP)](#openclosed) · [Liskov substitution (LSP)](#liskovsubstitution) · [Interface segregation (ISP)](#interfacesegregation) · [Dependency inversion (DIP)](#dependencyinversion)
+**Where does it help?** Finance sets tax rules while customer service chooses the wording of a receipt. Separating those responsibilities lets the support team revise a message without putting tax calculations at risk.
 
-### SingleResponsibility
+<a name="topic-openclosed"></a>
 
-**Single responsibility (SRP)** — Finance changes how a discount is rounded. Support changes how the receipt reads. Keep the rounding policy in Pricing and the wording in Receipt. Try changing the text while leaving the calculation tests intact.
+### Open/Closed Principle (OCP)
 
-[SingleResponsibility.cs](SingleResponsibility.cs) · `dotnet run -p:PublishAot=false --file SingleResponsibility.cs` → `Due: 90 cents`
+A stable part of a system should allow new behavior through extension while protecting established decisions from repeated edits. This works best when a recurring kind of change is already visible.
 
-### OpenClosed
+**Where does it help?** A shop that frequently adds carriers can accommodate another shipping option while keeping checkout and order placement stable. Designing for every imaginable variation before a pattern emerges can add needless complexity.
 
-**Open/closed (OCP)** — Add a screening rule without editing the approval loop. Rules compose with All, so a single rejection wins. Try adding a currency rule. The explicit empty-list guard prevents accidental approval.
+<a name="topic-liskovsubstitution"></a>
 
-[OpenClosed.cs](OpenClosed.cs) · `dotnet run -p:PublishAot=false --file OpenClosed.cs` → `Approved: False`
+### Liskov Substitution Principle (LSP)
 
-### LiskovSubstitution
+A subtype must preserve the expectations that callers can legitimately rely on from the general type. It cannot demand stricter inputs or offer weaker guarantees.
 
-**Liskov substitution (LSP)** — A caller expects zero for a missing item. Both a dictionary and a list must honor that contract. Replace GetValueOrDefault with an indexer and see which shared contract test breaks.
+**Where does it help?** If a search service promises an empty list for a valid query with no matches, a replacement that raises an error for that query breaks the contract. This matters when switching providers or designing families of bank accounts.
 
-[LiskovSubstitution.cs](LiskovSubstitution.cs) · `dotnet run -p:PublishAot=false --file LiskovSubstitution.cs` → `Missing stock: 0`
+<a name="topic-interfacesegregation"></a>
 
-### InterfaceSegregation
+### Interface Segregation Principle (ISP)
 
-**Interface segregation (ISP)** — A dashboard reads tickets while the intake endpoint creates them. Give each caller a narrow interface. Replace the dashboard source with a snapshot that cannot write. This boundary works at compile time. Authorization still needs a separate check.
+Each client should depend only on the capabilities it actually uses. The client’s role and needs determine where to draw an interface boundary.
 
-[InterfaceSegregation.cs](InterfaceSegregation.cs) · `dotnet run -p:PublishAot=false --file InterfaceSegregation.cs` → `Open: 1`
+**Where does it help?** A support dashboard reads ticket counts while an agent also replies to and closes tickets. Separating those capabilities limits unnecessary dependencies. The system must still enforce each user’s permissions.
 
-### DependencyInversion
+<a name="topic-dependencyinversion"></a>
 
-**Dependency inversion (DIP)** — Renewal policy decides when to send a reminder. It owns a small output interface and knows nothing about transport. Swap the in-memory recorder for a queue adapter at the entry point. Keep the policy tests offline.
+### Dependency Inversion Principle (DIP)
 
-[DependencyInversion.cs](DependencyInversion.cs) · `dotnet run -p:PublishAot=false --file DependencyInversion.cs` → `Reminder: C42`
+Business policy and infrastructure should both depend on an abstraction expressed in terms of the business need. A particular database, queue or vendor should have little influence on the shape of that policy.
+
+**Where does it help?** In a subscription service, the business decides when a reminder is due and a delivery provider handles transport. Changing SMS vendors should leave the renewal schedule intact. Dependency injection is one way to support this separation.
+
+## Diagnosing the problem
+
+When changing invoice wording affects calculations, look at responsibility boundaries (SRP). When every new tariff requires revisiting stable checkout rules, consider how to extend behavior (OCP).
+
+When a replacement breaks a valid expectation, check the contract (LSP). When a consumer relies on capabilities it never uses, revisit interface boundaries (ISP). When a vendor change forces a rewrite of business policy, examine the direction of dependencies (DIP).
 
 ---
 
-[Object-oriented C#](https://github.com/H-Amini/csharp-oop) · [Design patterns in C#](https://github.com/H-Amini/csharp-design-patterns)
+[Object-oriented programming](https://github.com/H-Amini/csharp-oop) · [Software design patterns](https://github.com/H-Amini/csharp-design-patterns)
