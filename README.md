@@ -1,8 +1,38 @@
 [راهنمای فارسی](README.fa.md)
 
-# The five SOLID principles
+# SOLID Principles in C# (Practical Examples)
 
-SOLID offers five ways to reason about changing software. To find a useful principle, identify what changed and why another part of the system had to change with it.
+This repository explains the five SOLID principles with small, runnable C# examples (CRM/billing style scenarios).  
+Instead of memorizing definitions, you can see **which code smell appears, which principle helps, and why**.
+
+## What you'll learn
+
+- How to spot the real reason a class keeps changing (SRP)
+- How to extend behavior without repeatedly editing stable code (OCP)
+- How to avoid broken substitutions in polymorphism (LSP)
+- How to design smaller, role-based interfaces (ISP)
+- How to keep business rules independent from infrastructure (DIP)
+
+## Repository structure
+
+- `SingleResponsibility.cs` — SRP example
+- `OpenClosed.cs` — OCP example
+- `LiskovSubstitution.cs` — LSP example
+- `InterfaceSegregation.cs` — ISP example
+- `DependencyInversion.cs` — DIP example
+- `Tests.cs` — runnable examples / assertions (xUnit)
+- `Examples.Tests.csproj` — test project
+- `README.fa.md` — Persian guide
+
+## Run the examples
+
+With the .NET 10 SDK installed:
+
+```sh
+dotnet test
+```
+
+Read the topic explanation below, then open the matching `.cs` file and tests.
 
 ## Principles
 
@@ -53,6 +83,13 @@ Business policy and infrastructure should both depend on an abstraction expresse
 When changing invoice wording affects calculations, look at responsibility boundaries (SRP). When every new tariff requires revisiting stable checkout rules, consider how to extend behavior (OCP).
 
 When a replacement breaks a valid expectation, check the contract (LSP). When a consumer relies on capabilities it never uses, revisit interface boundaries (ISP). When a vendor change forces a rewrite of business policy, examine the direction of dependencies (DIP).
+
+## Suggested learning path
+
+1. Start with **SRP** (boundaries and reasons to change)
+2. Move to **OCP** and **DIP** (extension and dependency direction)
+3. Check **LSP** when using inheritance/polymorphism
+4. Finish with **ISP** for clean contracts
 
 ---
 
