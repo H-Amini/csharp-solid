@@ -5,7 +5,7 @@
 This repository explains the five SOLID principles with small, runnable C# examples (CRM/billing style scenarios).  
 Instead of memorizing definitions, you can see **which code smell appears, which principle helps, and why**.
 
-## What you'll learn
+## Topics covered
 
 - How to spot the real reason a class keeps changing (SRP)
 - How to extend behavior without repeatedly editing stable code (OCP)
@@ -84,7 +84,7 @@ When changing invoice wording affects calculations, look at responsibility bound
 
 When a replacement breaks a valid expectation, check the contract (LSP). When a consumer relies on capabilities it never uses, revisit interface boundaries (ISP). When a vendor change forces a rewrite of business policy, examine the direction of dependencies (DIP).
 
-## Suggested learning path
+## Reading order
 
 1. Start with **SRP** (boundaries and reasons to change)
 2. Move to **OCP** and **DIP** (extension and dependency direction)
